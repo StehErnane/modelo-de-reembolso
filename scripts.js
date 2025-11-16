@@ -41,6 +41,15 @@ form.onsubmit = (event) => {
     amount: amount.value,
     created_at: new Date(),
   }
+  //chama a função que irá add item na lista
+  expenseAdd(newExpense)
+}
 
-  console.log(newExpense)
+function expenseAdd(newExpense){
+  try{
+    
+  } catch (error){
+    alert("Não foi possivel atualizar a lista de despesas.")
+    console.log(error)
+  }
 }
