@@ -150,3 +150,11 @@ function updateTotals(){
     alert("Não foi possivel atualizar os totais.")
   }
 }
+
+// evento que captura o clique nos itens da lista
+expenseList.addEventListener("click", function(event){
+  // verifica se o elemento clicado é o icone de remover.
+  if(event.target.classList.contains("remove-icon")){
+    console.log(event)
+  }
+})
