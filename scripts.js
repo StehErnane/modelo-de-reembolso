@@ -6,6 +6,7 @@ const category = document.getElementById("category")
 
 //seleciona os elementos da lista
 const expenseList = document.querySelector("ul")
+const expensesQuantity = document.querySelector("aside header p span")
 
 // Captura o evento de input para formatar o valor.
 amount.oninput = () => {
@@ -46,7 +47,7 @@ form.onsubmit = (event) => {
   //chama a função que irá add item na lista
   expenseAdd(newExpense)
 }
-
+// add um novo item na lista de despesa
 function expenseAdd(newExpense){
   try{
     // cria o elemento de li para add o item na lista (ul)
@@ -90,9 +91,26 @@ function expenseAdd(newExpense){
 
     // Add o item na lista.
     expenseList.append(expenseItem)
-
+    
+    //atualiza os totais
+    updateTotals()
   } catch (error){
     alert("Não foi possivel atualizar a lista de despesas.")
     console.log(error)
+  }
+}
+
+// Atualiza os totais.
+function updateTotals(){
+  try{
+    // Recupera todos os itens (li) da lista (ul)
+    const items = expenseList.children
+    console.log(items)
+    
+    // Atualiza a quantidade de itens da lista.
+    expensesQuantity.textContent = `${items.length} ${items.length > 1 ? "despesas" : "despesa"}`
+  } catch (error) {
+    console.log(error)
+    alert("Não foi possivel atualizar os totais.")
   }
 }
