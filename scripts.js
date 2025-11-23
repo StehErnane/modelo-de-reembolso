@@ -119,7 +119,7 @@ function updateTotals(){
       const itemAmount = items[item].querySelector(".expense-amount")
 
       // remover caracteres não numericos e substituir , por . 
-      let value = itemAmount.textContent.replace(/[^\d]/g, "").replace(",",".")
+      let value = itemAmount.textContent.replace(/[^\d,]/g, "").replace(",",".")
 
       // Converte o valor para float.
       value = parseFloat(value)
@@ -133,8 +133,18 @@ function updateTotals(){
       total += Number(value)
     }
 
-    expenseTotal.textContent = total
+    // cria a span para add o R$ formatado.
+    const symbolBRL = document.createElement("small")
+    symbolBRL.textContent = "R$" 
 
+    // Formata o valor e remove o R$ que sera exibido pelo small com um estilo customizado. 
+    total = formatCurrencyBRL(total).toUpperCase().replace("R$","")
+
+    // limpa o conteudo do elemento
+    expenseTotal.innerHTML = ""
+
+    // add o simbolo da moeda e valor total formatado.
+    expenseTotal.append(symbolBRL, total)
   } catch (error) {
     console.log(error)
     alert("Não foi possivel atualizar os totais.")
